@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>হিসাব ব্যবস্থাপনা</title>
+
+<style>
+:root{
+  --primary:#0f766e;
+  --primary-dark:#0b5f59;
+  --secondary:#ff9800;
+  --danger:#e53935;
+  --bg:#eef3f8;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#d9e2ec;
+  --shadow:0 12px 30px rgba(15, 23, 42, 0.08);
+  --radius:18px;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, #dff7f3 0%, transparent 30%),
+    radial-gradient(circle at top right, #e8ecff 0%, transparent 30%),
+    linear-gradient(180deg, #f7fbff 0%, #edf4fa 100%);
+  margin:0;
+  color:var(--text);
+}
+
+.wrapper{
+  display:flex;
+  justify-content:center;
+  padding:18px;
+  min-height:100vh;
+}
+
+.box{
+  width:100%;
+  max-width:1200px;
+  background:rgba(255,255,255,0.95);
+  padding:18px;
+  border-radius:24px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(8px);
+}
+
+h1,h2,h3{
+  margin:0;
+}
+
+h1,h2{
+  text-align:center;
+}
+
+.userName{
+  text-align:center;
+  font-size:18px;
+  font-weight:bold;
+  color:#2e7d32;
+  margin-bottom:14px;
+  background:#edf9ef;
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px solid #cae8cf;
+}
+
+label{
+  font-weight:600;
+  font-size:14px;
+  display:block;
+  margin-top:10px;
+  color:#111827;
+}
+
+input,select{
+  width:100%;
+  padding:12px 14px;
+  margin-top:6px;
+  border-radius:12px;
+  border:1px solid #cfd8e3;
+  box-sizing:border-box;
+  background:#f9fbfd;
+  outline:none;
+  font-size:15px;
+  transition:0.2s ease;
+}
+
+input:focus,select:focus{
+  border-color:#14b8a6;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(20,184,166,0.12);
+}
+
+button{
+  width:100%;
+  padding:13px 16px;
+  margin-top:18px;
+  background:linear-gradient(135deg,var(--primary),#14b8a6);
+  color:#fff;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.2s ease;
+}
+
+button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 18px rgba(15,118,110,0.18);
+}
+
+.registerBtn{
+  background:linear-gradient(45deg,#ff9800,#ff5722);
+  font-weight:bold;
+}
+
+.linkBtn{
+  background:none;
+  border:none;
+  color:#1976d2;
+  cursor:pointer;
+  margin-top:12px;
+  font-size:14px;
+  box-shadow:none;
+  transform:none;
+  padding:0;
+}
+
+.linkBtn:hover{
+  transform:none;
+  box-shadow:none;
+  text-decoration:underline;
+}
+
+.hidden{
+  display:none !important;
+}
+
+.successMsg{
+  background:#00c853;
+  color:#fff;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  margin-top:10px;
+  display:none;
+  font-weight:bold;
+}
+
+.attendanceBox{
+  background:#f1f8e9;
+  padding:14px;
+  border-radius:16px;
+  border:1px solid #c5e1a5;
+  margin-top:16px;
+  box-shadow:0 8px 18px rgba(0,0,0,0.04);
+}
+
+.attendanceSuccessMsg{
+  background:#009688;
+  color:#fff;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  margin-top:10px;
+  display:none;
+  font-weight:bold;
+}
+
+.smallBtn{
+  background:linear-gradient(45deg,#ff9800,#ff7a00);
+  margin-top:12px;
+}
+
+#newNameBox,
+#newProductBox{
+  display:none;
+}
+
+.dashboardWrap{
+  margin-top:20px;
+  border-top:10px solid #4b3a63;
+  border-bottom:10px solid #4b3a63;
+  padding:20px 0;
+  border-radius:18px;
+}
+
+.dashboardGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:22px;
+  align-items:start;
+}
+
+.topPanel{
+  border:1px solid #8b95a7;
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 16px rgba(0,0,0,0.04);
+}
+
+.topPanelHeader{
+  background:#2e8398;
+  color:#fff;
+  text-align:center;
+  font-size:16px;
+  font-weight:bold;
+  padding:12px;
+}
+
+.topPanelSub{
+  text-align:center;
+  padding:10px;
+  font-size:16px;
+  background:#efefef;
+  border-top:1px solid #777;
+  border-bottom:1px solid #777;
+}
+
+.invoiceLine{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  background:#dfe9ee;
+  border-bottom:1px solid #777;
+  font-weight:bold;
+}
+
+.invoiceSelect{
+  width:150px;
+  margin-top:0;
+  padding:8px 10px;
+  font-weight:bold;
+  border-radius:10px;
+}
+
+.infoTable{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:22px;
+}
+
+.infoTable td{
+  border:1px solid #555;
+  padding:8px;
+  font-size:15px;
+}
+
+.purchaseTable td{
+  background:#edc9a7;
+}
+
+.sellTable td{
+  background:#dce7c8;
+}
+
+.summaryPanel{
+  border:1px solid #555;
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 16px rgba(0,0,0,0.04);
+}
+
+.summaryTitle{
+  background:#2e8398;
+  color:#fff;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+  padding:24px 12px;
+  margin-bottom:18px;
+}
+
+.summaryRowTitle{
+  background:#2e8398;
+  color:#fff;
+  text-align:center;
+  padding:10px;
+  font-size:18px;
+  font-weight:bold;
+  border-top:1px solid #444;
+  border-bottom:1px solid #444;
+}
+
+.summaryRowValue{
+  padding:18px 12px;
+  text-align:right;
+  font-size:18px;
+  background:#fff;
+  border-bottom:1px solid #888;
+}
+
+.summaryRowValue.green{
+  color:#06a63c;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.summaryRowValue.bold{
+  font-size:24px;
+  font-weight:bold;
+}
+
+.actionBtnWrap{
+  text-align:center;
+  margin-top:15px;
+}
+
+.smallActionBtn{
+  width:120px;
+  background:#eee;
+  color:#8b0000;
+  border:1px solid #999;
+  font-weight:bold;
+  box-shadow:2px 2px 0 rgba(0,0,0,0.2);
+}
+
+.tableSection{
+  margin-top:25px;
+}
+
+.reportBlock{
+  border:1px solid #444;
+  margin-bottom:18px;
+  background:#f7f7f7;
+  overflow-x:auto;
+  border-radius:16px;
+  box-shadow:0 8px 16px rgba(0,0,0,0.04);
+}
+
+.reportHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 12px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.reportNote{
+  color:red;
+  font-size:14px;
+  font-weight:normal;
+}
+
+.reportTable{
+  width:100%;
+  border-collapse:collapse;
+  text-align:center;
+  min-width:1050px;
+}
+
+.reportTable th{
+  background:#1f6678;
+  color:#fff;
+  border:1px solid #444;
+  padding:8px;
+  font-size:15px;
+}
+
+.reportTable td{
+  border:1px solid #444;
+  padding:8px;
+  font-size:15px;
+  background:#fff;
+}
+
+.actionCell{
+  min-width:120px;
+}
+
+.rowBtn{
+  width:auto;
+  margin:0 4px;
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.editRowBtn{
+  background:#2563eb;
+}
+
+.cancelEditBtn{
+  background:#6b7280;
+}
+
+.tabsSection{
+  margin-top:25px;
+}
+
+.tabTitle{
+  font-size:20px;
+  font-weight:bold;
+  margin-bottom:12px;
+  color:#123;
+}
+
+.tabButtons{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.tabBtn{
+  width:auto;
+  padding:10px 18px;
+  background:#2e8398;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  margin-top:0;
+}
+
+.tabBtn.active{
+  background:#1d5f6f;
+}
+
+.tabContent{
+  display:none;
+  background:#f8f8f8;
+  border:1px solid #ccc;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 8px 16px rgba(0,0,0,0.04);
+}
+
+.tabContent.active{
+  display:block;
+}
+
+.formGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.fullWidth{
+  grid-column:1 / -1;
+}
+
+.logoutBtn{
+  background:linear-gradient(135deg,#ef4444,#dc2626);
+}
+
+.noteBox{
+  background:#00c853;
+  color:#fff;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  margin-top:10px;
+  display:none;
+  font-weight:bold;
+}
+
+.warningBox{
+  background:#ff9800;
+  color:#fff;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  margin-top:10px;
+  display:none;
+  font-weight:bold;
+}
+
+.readonlyField{
+  background:#f0f0f0;
+}
+
+.productAddRow{
+  margin-top:10px;
+}
+
+.productAddRow button{
+  margin-top:10px;
+}
+
+.sectionToggle{
+  margin-top:22px;
+}
+
+.toggleBtn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  background:linear-gradient(135deg,#0f766e,#14b8a6);
+  padding:14px 16px;
+  border-radius:16px;
+  font-size:18px;
+  font-weight:700;
+  color:#fff;
+  margin-top:0;
+}
+
+.toggleBtn span:last-child{
+  font-size:22px;
+  line-height:1;
+}
+
+.collapsibleSection{
+  display:none;
+}
+
+.collapsibleSection.open{
+  display:block;
+}
+
+.sectionTitleCard{
+  background:linear-gradient(135deg,#e0f7f4,#f4fffd);
+  border:1px solid #b7ebe3;
+  padding:14px 16px;
+  border-radius:16px;
+  margin-top:14px;
+  box-shadow:0 8px 16px rgba(0,0,0,0.03);
+}
+
+.sectionTitleCard h3{
+  font-size:22px;
+  text-align:center;
+  color:#0b5f59;
+}
+
+.loginCard{
+  max-width:420px;
+  margin:0 auto;
+  min-height:calc(100vh - 80px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.appLogin{
+  width:100%;
+  background:linear-gradient(180deg,#ffffff 0%,#f7fbff 100%);
+  border-radius:30px;
+  padding:24px 20px 22px;
+  box-shadow:
+    0 20px 40px rgba(15,23,42,0.10),
+    inset 0 1px 0 rgba(255,255,255,0.7);
+  border:1px solid #e6eef7;
+  position:relative;
+  overflow:hidden;
+}
+
+.appLogin::before{
+  content:"";
+  position:absolute;
+  top:-60px;
+  right:-60px;
+  width:180px;
+  height:180px;
+  background:radial-gradient(circle, rgba(20,184,166,0.20), transparent 70%);
+  border-radius:50%;
+}
+
+.appLogin::after{
+  content:"";
+  position:absolute;
+  bottom:-70px;
+  left:-70px;
+  width:200px;
+  height:200px;
+  background:radial-gradient(circle, rgba(59,130,246,0.14), transparent 70%);
+  border-radius:50%;
+}
+
+.phoneTop{
+  width:90px;
+  height:6px;
+  background:#d4dce7;
+  border-radius:999px;
+  margin:0 auto 18px;
+}
+
+.brandBadge{
+  width:74px;
+  height:74px;
+  margin:0 auto 14px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#0f766e,#14b8a6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:28px;
+  font-weight:bold;
+  box-shadow:0 16px 30px rgba(15,118,110,0.24);
+  position:relative;
+  z-index:1;
+}
+
+.appTitle{
+  text-align:center;
+  font-size:26px;
+  font-weight:800;
+  color:#0f172a;
+  margin-bottom:6px;
+  position:relative;
+  z-index:1;
+}
+
+.appSubTitle{
+  text-align:center;
+  color:#64748b;
+  font-size:14px;
+  margin-bottom:22px;
+  position:relative;
+  z-index:1;
+}
+
+.loginInputGroup{
+  margin-bottom:14px;
+  position:relative;
+  z-index:1;
+}
+
+.loginInputGroup label{
+  margin-top:0;
+  margin-bottom:6px;
+  font-size:13px;
+  color:#475569;
+}
+
+.loginButton{
+  border-radius:16px;
+  font-size:17px;
+  padding:14px;
+  margin-top:8px;
+}
+
+.registerSwitch{
+  text-align:center;
+  margin-top:14px;
+  position:relative;
+  z-index:1;
+}
+
+.registerCardTitle{
+  text-align:center;
+  font-size:24px;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.registerCardSub{
+  text-align:center;
+  color:#64748b;
+  font-size:14px;
+  margin-bottom:16px;
+}
+
+.editBanner{
+  display:none;
+  margin-top:10px;
+  padding:12px 14px;
+  border-radius:12px;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  color:#1d4ed8;
+  font-weight:bold;
+}
+
+.editBanner.show{
+  display:block;
+}
+
+@media (max-width: 900px){
+  .dashboardGrid{
+    grid-template-columns:1fr;
+  }
+
+  .formGrid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width: 600px){
+  .wrapper{
+    padding:10px;
+  }
+
+  .box{
+    padding:12px;
+    border-radius:22px;
+  }
+
+  .loginCard{
+    min-height:auto;
+  }
+
+  .appLogin{
+    border-radius:26px;
+    padding:20px 16px;
+  }
+
+  .topPanelHeader,
+  .topPanelSub,
+  .summaryRowTitle,
+  .summaryRowValue,
+  .summaryTitle{
+    font-size:15px;
+  }
+
+  .summaryRowValue.bold{
+    font-size:22px;
+  }
+
+  .reportHeader{
+    font-size:16px;
+  }
+
+  .toggleBtn{
+    font-size:16px;
+    padding:13px 14px;
+  }
+
+  .sectionTitleCard h3{
+    font-size:19px;
+  }
+
+  button{
+    font-size:15px;
+  }
+
+  .smallActionBtn{
+    width:100%;
+  }
+
+  .rowBtn{
+    margin-top:4px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="box">
+
+    <div id="loginSection" class="loginCard">
+      <div class="appLogin">
+        <div class="phoneTop"></div>
+        <div class="brandBadge">হি</div>
+        <div class="appTitle">হিসাব ব্যবস্থাপনা</div>
+        <div class="appSubTitle">মোবাইল থেকে সহজে লগিন করুন</div>
+
+        <div class="loginInputGroup">
+          <label>মোবাইল নম্বর</label>
+          <input type="text" id="username" placeholder="আপনার মোবাইল নম্বর লিখুন">
+        </div>
+
+        <div class="loginInputGroup">
+          <label>পাসওয়ার্ড</label>
+          <input type="password" id="password" placeholder="পাসওয়ার্ড লিখুন">
+        </div>
+
+        <button type="button" class="loginButton" onclick="login()">লগিন করুন</button>
+
+        <div class="registerSwitch">
+          <button type="button" class="linkBtn" onclick="showRegister()">নতুন ব্যবহারকারী রেজিস্ট্রেশন</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="registerSection" class="hidden loginCard">
+      <div class="appLogin">
+        <div class="phoneTop"></div>
+        <div class="brandBadge">রেজি</div>
+        <div class="registerCardTitle">রেজিস্ট্রেশন</div>
+        <div class="registerCardSub">নতুন ব্যবহারকারী একাউন্ট তৈরি করুন</div>
+
+        <div class="loginInputGroup">
+          <label>নাম</label>
+          <input type="text" id="regName" placeholder="আপনার নাম লিখুন">
+        </div>
+
+        <div class="loginInputGroup">
+          <label>মোবাইল</label>
+          <input type="text" id="regMobile" placeholder="মোবাইল নম্বর লিখুন">
+        </div>
+
+        <div class="loginInputGroup">
+          <label>পাসওয়ার্ড</label>
+          <input type="password" id="regPassword" placeholder="পাসওয়ার্ড লিখুন">
+        </div>
+
+        <button type="button" class="registerBtn" onclick="register()">রেজিস্টার করুন</button>
+        <div class="registerSwitch">
+          <button type="button" class="linkBtn" onclick="showLogin()">পেছনে লগিন</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mainSection" class="hidden">
+      <h2>হিসাব ব্যবস্থাপনা</h2>
+      <div class="userName" id="displayUserName"></div>
+
+      <div class="dashboardWrap">
+        <div class="dashboardGrid">
+
+          <div>
+            <div class="topPanel">
+              <div class="topPanelHeader" id="stockUnitsTitle">0-Units In Stock</div>
+              <div class="topPanelSub">উৎপাদন তথ্য</div>
+              <div class="invoiceLine">
+                <span>Last Invoice No</span>
+                <select id="purchaseLastInvoice" class="invoiceSelect" onchange="onPurchaseInvoiceChange()">
+                  <option value="">Select</option>
+                </select>
+              </div>
+            </div>
+
+            <table class="infoTable purchaseTable">
+              <tr><td><b>Invoice-No</b></td><td id="purchaseInvoiceNo"></td></tr>
+              <tr><td><b>Date</b></td><td id="purchaseDate"></td></tr>
+              <tr><td><b>Product Name</b></td><td id="purchaseProductName"></td></tr>
+              <tr><td><b>Purchase Units</b></td><td id="purchaseUnits"></td></tr>
+              <tr><td><b>Purchase Price</b></td><td id="purchasePrice"></td></tr>
+              <tr><td><b>Total (TK)</b></td><td id="purchaseTotal">- ৳</td></tr>
+              <tr><td><b>Remarks</b></td><td id="purchaseRemarks">-</td></tr>
+            </table>
+
+            <div class="actionBtnWrap">
+              <button type="button" class="smallActionBtn" onclick="showTab('purchaseTab')">Purchase</button>
+            </div>
+          </div>
+
+          <div class="summaryPanel">
+            <div class="summaryTitle">Summary</div>
+
+            <div class="summaryRowTitle">Total Purchase Amount (TK)</div>
+            <div class="summaryRowValue" id="totalPurchaseAmount">0.00৳</div>
+
+            <div class="summaryRowTitle">Total Sell Amount (TK)</div>
+            <div class="summaryRowValue green" id="totalSellAmount">0.00৳</div>
+
+            <div class="summaryRowTitle">Stock Product Value (TK)</div>
+            <div class="summaryRowValue bold" id="stockProductValue">0.00৳</div>
+          </div>
+
+          <div>
+            <div class="topPanel">
+              <div class="topPanelHeader" id="sellItemTitle">Item</div>
+              <div class="topPanelSub">ডেলিভারি তথ্য</div>
+              <div class="invoiceLine">
+                <span>Last Invoice No</span>
+                <select id="sellLastInvoice" class="invoiceSelect" onchange="onSellInvoiceChange()">
+                  <option value="">Select</option>
+                </select>
+              </div>
+            </div>
+
+            <table class="infoTable sellTable">
+              <tr><td><b>Invoice-No</b></td><td id="sellInvoiceNo"></td></tr>
+              <tr><td><b>Date</b></td><td id="sellDate"></td></tr>
+              <tr><td><b>Product Name</b></td><td id="sellProductName"></td></tr>
+              <tr><td><b>Sell Units</b></td><td id="sellUnits"></td></tr>
+              <tr><td><b>Selling Price</b></td><td id="sellingPrice"></td></tr>
+              <tr><td><b>Total (TK)</b></td><td id="sellTotal">- ৳</td></tr>
+              <tr><td><b>Remarks</b></td><td id="sellRemarks">-</td></tr>
+            </table>
+
+            <div class="actionBtnWrap">
+              <button type="button" class="smallActionBtn" onclick="showTab('sellTab')">Sell</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="tableSection">
+
+        <div class="reportBlock">
+          <div class="reportHeader">
+            <div>স্টক হিসাব :</div>
+          </div>
+
+          <table class="reportTable">
+            <thead>
+              <tr>
+                <th>Products</th>
+                <th>Purchase</th>
+                <th>Total Sell</th>
+                <th>Stock</th>
+                <th>Rate</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody id="stockTableBody">
+              <tr>
+                <td>-</td>
+                <td>0</td>
+                <td>0</td>
+                <td>0</td>
+                <td>0.00৳</td>
+                <td>0.00৳</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reportBlock">
+          <div class="reportHeader">
+            <div>ডেলিভারি তালিকা</div>
+            <div class="reportNote">Sell fill</div>
+          </div>
+
+          <table class="reportTable">
+            <thead>
+              <tr>
+                <th>Inv.No</th>
+                <th>Date</th>
+                <th>Product Name</th>
+                <th>Sell Unit</th>
+                <th>Sell Rate</th>
+                <th>Total Earn (TK)</th>
+                <th>Remarks</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="sellTableBody">
+              <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reportBlock">
+          <div class="reportHeader">
+            <div>উৎপাদন তালিকা</div>
+            <div class="reportNote">Purchase হবে</div>
+          </div>
+
+          <table class="reportTable">
+            <thead>
+              <tr>
+                <th>Inv.No</th>
+                <th>Date</th>
+                <th>Product Name</th>
+                <th>Purchase Unit</th>
+                <th>Purchase Rate</th>
+                <th>Total Cost (TK)</th>
+                <th>Remarks</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="purchaseTableBody">
+              <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="sectionToggle">
+        <button type="button" class="toggleBtn" onclick="toggleSection('attendanceSectionWrap','attendanceArrow')">
+          <span>শ্রমিকের মজুরি হিসাব</span>
+          <span id="attendanceArrow">+</span>
+        </button>
+
+        <div id="attendanceSectionWrap" class="collapsibleSection">
+          <div class="sectionTitleCard">
+            <h3>শ্রমিকের মজুরি হিসাব</h3>
+          </div>
+
+          <form id="attendanceForm">
+            <div class="attendanceBox">
+              <label>নাম</label>
+              <select id="attendanceNameSelect" name="selectedName">
+                <option value="">নাম নির্বাচন করুন</option>
+              </select>
+
+              <button type="button" id="showNewNameBtn" class="smallBtn">নতুন নাম যোগ করুন</button>
+
+              <div id="newNameBox">
+                <label>নতুন নাম</label>
+                <input type="text" id="newNameInput" name="newName" placeholder="নতুন নাম লিখুন">
+              </div>
+
+              <label>দিন</label>
+              <select id="attendanceDay" name="attendanceDay" required>
+                <option value="">দিন নির্বাচন করুন</option>
+                <option value="Saturday">শনিবার</option>
+                <option value="Sunday">রবিবার</option>
+                <option value="Monday">সোমবার</option>
+                <option value="Tuesday">মঙ্গলবার</option>
+                <option value="Wednesday">বুধবার</option>
+                <option value="Thursday">বৃহস্পতিবার</option>
+                <option value="Friday">শুক্রবার</option>
+              </select>
+
+              <label>হাজিরা</label>
+              <select id="attendance" name="attendance" onchange="attendanceChange()" required>
+                <option value="">নির্বাচন করুন</option>
+                <option value="present">উপস্থিত</option>
+                <option value="absent">অনুপস্থিত</option>
+                <option value="ot">OT</option>
+              </select>
+
+              <div id="attendanceMoneyBox" style="display:none">
+                <label>হাজিরার পরিমাণ</label>
+                <input type="number" name="attendanceMoney" placeholder="টাকার পরিমাণ">
+              </div>
+
+              <button type="submit" style="background:#009688;">হাজিরা জমা দিন</button>
+
+              <div id="attendanceSuccessMsg" class="attendanceSuccessMsg">
+                হাজিরা সফলভাবে জমা হয়েছে ✅
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="sectionToggle">
+        <button type="button" class="toggleBtn" onclick="toggleSection('categorySectionWrap','categoryArrow')">
+          <span>ক্যাটাগরি</span>
+          <span id="categoryArrow">+</span>
+        </button>
+
+        <div id="categorySectionWrap" class="collapsibleSection">
+          <div class="tabsSection">
+            <div class="tabTitle">ক্যাটাগরি</div>
+
+            <div class="tabButtons">
+              <button type="button" class="tabBtn active" onclick="showTab('stockTab', this)">stock</button>
+              <button type="button" class="tabBtn" onclick="showTab('sellTab', this)">sell</button>
+              <button type="button" class="tabBtn" onclick="showTab('purchaseTab', this)">purchase</button>
+            </div>
+
+            <div id="stockTab" class="tabContent active">
+              <h3>Stock Information</h3>
+
+              <form id="stockForm">
+                <div class="formGrid">
+                  <div>
+                    <label>Product Name</label>
+                    <select id="stockProductSelect" required>
+                      <option value="">Product নির্বাচন করুন</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label>Available Units</label>
+                    <input type="number" id="stockUnitsInput" class="readonlyField" placeholder="Units" readonly>
+                  </div>
+
+                  <div>
+                    <label>Unit Price</label>
+                    <input type="number" id="stockPriceInput" placeholder="Unit price">
+                  </div>
+
+                  <div>
+                    <label>Total Value</label>
+                    <input type="number" id="stockValueInput" class="readonlyField" placeholder="Total value" readonly>
+                  </div>
+                </div>
+
+                <button type="submit">Stock Save</button>
+                <div id="stockSuccessMsg" class="noteBox">Stock data সফলভাবে সেভ হয়েছে ✅</div>
+              </form>
+            </div>
+
+            <div id="sellTab" class="tabContent">
+              <h3>Sell Entry</h3>
+              <div id="sellEditBanner" class="editBanner"></div>
+
+              <form id="sellForm">
+                <div class="formGrid">
+                  <div>
+                    <label>Invoice No</label>
+                    <input type="text" name="no" required>
+                  </div>
+
+                  <div>
+                    <label>Date</label>
+                    <input type="date" name="date" required>
+                  </div>
+
+                  <div>
+                    <label>Product Name</label>
+                    <select name="biboron" id="sellProductSelect" required>
+                      <option value="">Product নির্বাচন করুন</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label>Available Stock</label>
+                    <input type="number" id="sellAvailableStock" class="readonlyField" readonly placeholder="Available stock">
+                  </div>
+
+                  <div>
+                    <label>Sell Unit</label>
+                    <input type="number" name="qty" required>
+                  </div>
+
+                  <div>
+                    <label>Sell Rate</label>
+                    <input type="number" name="rate" required>
+                  </div>
+
+                  <div>
+                    <label>Total Earn (TK)</label>
+                    <input type="number" name="total" required readonly>
+                  </div>
+
+                  <div>
+                    <label>টাকার পরিমাণ</label>
+                    <input type="number" name="taka" readonly>
+                  </div>
+
+                  <div class="fullWidth">
+                    <label>Remarks</label>
+                    <input type="text" name="remarks" placeholder="Remarks লিখুন">
+                  </div>
+                </div>
+
+                <div id="sellWarningMsg" class="warningBox">Stock-এর চেয়ে বেশি Sell করা যাবে না ❌</div>
+                <button type="submit" id="sellSubmitBtn">Sell Save</button>
+                <button type="button" class="cancelEditBtn hidden" id="cancelSellEditBtn" onclick="cancelSellEdit()">Edit Cancel</button>
+                <div id="sellSuccessMsg" class="noteBox">Sell data সফলভাবে জমা হয়েছে ✅</div>
+              </form>
+            </div>
+
+            <div id="purchaseTab" class="tabContent">
+              <h3>Purchase Entry</h3>
+              <div id="purchaseEditBanner" class="editBanner"></div>
+
+              <form id="purchaseForm">
+                <div class="formGrid">
+                  <div>
+                    <label>Invoice No</label>
+                    <input type="text" name="invNo" required>
+                  </div>
+
+                  <div>
+                    <label>Product Name</label>
+                    <select name="product" id="purchaseProductSelect" required>
+                      <option value="">Product নির্বাচন করুন</option>
+                      <option value="__new__">+ নতুন Product যোগ করুন</option>
+                    </select>
+
+                    <div id="newProductBox" class="productAddRow">
+                      <input type="text" id="newProductInput" placeholder="নতুন Product নাম লিখুন">
+                      <button type="button" id="saveNewProductBtn" class="smallBtn">Product Save</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label>Purchase Unit</label>
+                    <input type="number" name="unit" required>
+                  </div>
+
+                  <div>
+                    <label>Purchase Rate</label>
+                    <input type="number" name="rate" required>
+                  </div>
+
+                  <div>
+                    <label>Total Cost</label>
+                    <input type="number" name="total" required readonly>
+                  </div>
+
+                  <div>
+                    <label>Remarks</label>
+                    <input type="text" name="remarks">
+                  </div>
+
+                  <div class="fullWidth">
+                    <label>Date</label>
+                    <input type="date" name="date" required>
+                  </div>
+                </div>
+
+                <button type="submit" id="purchaseSubmitBtn">Purchase Save</button>
+                <button type="button" class="cancelEditBtn hidden" id="cancelPurchaseEditBtn" onclick="cancelPurchaseEdit()">Edit Cancel</button>
+                <div id="purchaseSuccessMsg" class="noteBox">Purchase data সফলভাবে জমা হয়েছে ✅</div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="logout()" class="logoutBtn">লগআউট</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function convertBanglaNumber(num){
+  if(!num) return "";
+  return num.toString().replace(/[০-৯]/g, function(d){
+    return "০১২৩৪৫৬৭৮৯".indexOf(d);
+  });
+}
+
+function normalizeMobile(num){
+  num = convertBanglaNumber(num);
+  num = num.replace(/\s+/g, '');
+  num = num.replace(/-/g, '');
+  return num;
+}
+
+function normalizePassword(pass){
+  return convertBanglaNumber(pass);
+}
+
+function formatMoney(num){
+  return (Number(num || 0)).toFixed(2) + "৳";
+}
+
+/* LOGIN USER PASSWORD */
+const loginRegisterURL = "https://script.google.com/macros/s/AKfycbwOqkQz75TqPy284Rj5eBOm2zlU9nihufoXeJHQNpWIsfb58y-YvY_Cg7Ey8OM4NJ46kw/exec";
+
+/* MAIN SUMMARY DATA */
+const mainDataURL = "https://script.google.com/macros/s/AKfycbyZ2gO3YLwCXibfT5l3MANZf2LMwdouMQZ7glXJItupRH-Ng0s7E-Pxr8k6brs7dOko/exec";
+
+/* SELL DATA */
+const saleURL = "https://script.google.com/macros/s/AKfycbwPs5MIFpM37JxsSZMQh10NmMEpbaTs5D5IlPXcfhZv81oLXS941qbqDm6d6NqGLHG6/exec";
+
+/* PURCHASE DATA */
+const purchaseURL = "https://script.google.com/macros/s/AKfycbyLnFe3L20v3PwCFwbqnZm6udd9VH1KSKpP-kxkf9_TqQY-S6pTSCr-9AUhhgG36O9kow/exec";
+
+/* ATTENDANCE DATA */
+const attendanceURL = "https://script.google.com/macros/s/AKfycbyOitIDNBNSr4wx5TSvJt1_zw9GMB-FDpcjZ5nTZQVP215SsOnhje77mXZAxn-e-XMJ/exec";
+
+let serverSummaryData = {
+  purchase: 0,
+  sale: 0,
+  purchaseUnits: 0,
+  sellUnits: 0,
+  stockUnits: 0,
+  purchaseLastInvoice: 0,
+  sellLastInvoice: 0,
+  purchaseLatest: null,
+  sellLatest: null,
+  productName: "",
+  purchasePrice: 0
+};
+
+let purchaseSheetData = [];
+let sellSheetData = [];
+let purchaseProductList = [];
+
+let editState = {
+  sellEditing: false,
+  sellOriginalInvNo: "",
+  purchaseEditing: false,
+  purchaseOriginalInvNo: ""
+};
+
+function getLocalArray(key){
+  try{
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  }catch(e){
+    return [];
+  }
+}
+
+function setLocalArray(key, arr){
+  localStorage.setItem(key, JSON.stringify(arr));
+}
+
+function getToday(){
+  return new Date().toISOString().slice(0,10);
+}
+
+function getNextInvoiceNumberFromList(list, serverLastInvoice){
+  let localMax = 0;
+  (list || []).forEach(function(item){
+    const n = parseInt(item.invNo || item.no, 10);
+    if(!isNaN(n) && n > localMax){
+      localMax = n;
+    }
+  });
+  const serverNum = parseInt(serverLastInvoice, 10) || 0;
+  return Math.max(localMax, serverNum) + 1;
+}
+
+function saveOrUpdateArray(key, entry, matchKey){
+  let arr = getLocalArray(key);
+  const index = arr.findIndex(item => String(item[matchKey]) === String(entry[matchKey]));
+  if(index > -1){
+    arr[index] = entry;
+  }else{
+    arr.unshift(entry);
+  }
+  setLocalArray(key, arr);
+}
+
+function addOrUpdateManualStock(entry){
+  saveOrUpdateArray("manualStockEntries", entry, "product");
+  refreshAllUI();
+}
+
+function getAllProducts(){
+  const set = new Set();
+  const manualStockEntries = getLocalArray("manualStockEntries");
+
+  manualStockEntries.forEach(item => {
+    if(item.product) set.add(item.product);
+  });
+
+  purchaseSheetData.forEach(item => {
+    if(item.product) set.add(item.product);
+  });
+
+  sellSheetData.forEach(item => {
+    if(item.product) set.add(item.product);
+  });
+
+  purchaseProductList.forEach(item => {
+    if(item) set.add(item);
+  });
+
+  if(serverSummaryData.productName){
+    set.add(serverSummaryData.productName);
+  }
+
+  return Array.from(set).sort(function(a,b){
+    return a.localeCompare(b, 'bn');
+  });
+}
+
+function buildStockMap(){
+  const manualStockEntries = getLocalArray("manualStockEntries");
+  const stockMap = {};
+
+  function ensureItem(name){
+    if(!stockMap[name]){
+      stockMap[name] = {
+        product: name,
+        purchase: 0,
+        sell: 0,
+        stock: 0,
+        rate: 0,
+        value: 0
+      };
+    }
+  }
+
+  purchaseSheetData.forEach(function(item){
+    const name = item.product || "-";
+    ensureItem(name);
+    stockMap[name].purchase += Number(item.unit || 0);
+    if(Number(item.rate || 0) > 0){
+      stockMap[name].rate = Number(item.rate || 0);
+    }
+  });
+
+  sellSheetData.forEach(function(item){
+    const name = item.product || "-";
+    ensureItem(name);
+    stockMap[name].sell += Number(item.unit || 0);
+  });
+
+  manualStockEntries.forEach(function(item){
+    const name = item.product || "-";
+    ensureItem(name);
+    if(Number(item.units || 0) >= 0){
+      stockMap[name].stock = Number(item.units || 0);
+    }
+    if(Number(item.rate || 0) > 0){
+      stockMap[name].rate = Number(item.rate || 0);
+    }
+    stockMap[name].value = Number(item.total || 0);
+    stockMap[name].manual = true;
+  });
+
+  Object.keys(stockMap).forEach(function(name){
+    const item = stockMap[name];
+    if(!item.manual){
+      item.stock = Number(item.purchase || 0) - Number(item.sell || 0);
+      item.value = Number(item.stock || 0) * Number(item.rate || 0);
+    }else{
+      if(!item.value){
+        item.value = Number(item.stock || 0) * Number(item.rate || 0);
+      }
+    }
+  });
+
+  return stockMap;
+}
+
+function updateStockFromAllSources(){
+  const stockMap = buildStockMap();
+  const stockArr = Object.values(stockMap).sort(function(a,b){
+    return a.product.localeCompare(b.product, 'bn');
+  });
+  setLocalArray("stockEntries", stockArr);
+}
+
+function renderPurchaseTableFromSheet(){
+  const tbody = document.getElementById("purchaseTableBody");
+  tbody.innerHTML = "";
+
+  if(!purchaseSheetData.length){
+    tbody.innerHTML = `
+      <tr>
+        <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+      </tr>
+    `;
+    return;
+  }
+
+  purchaseSheetData.forEach(function(item){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${item.invNo || "-"}</td>
+      <td>${item.date || "-"}</td>
+      <td>${item.product || "-"}</td>
+      <td>${item.unit || 0}</td>
+      <td>${Number(item.rate || 0).toFixed(2)}৳</td>
+      <td>${Number(item.total || 0).toFixed(2)}৳</td>
+      <td>${item.remarks || "-"}</td>
+      <td class="actionCell">
+        <button type="button" class="rowBtn editRowBtn" onclick="editPurchaseRow('${String(item.invNo || "").replace(/'/g,"\\'")}')">Edit</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderSellTable(){
+  const tbody = document.getElementById("sellTableBody");
+  tbody.innerHTML = "";
+
+  if(!sellSheetData.length){
+    tbody.innerHTML = `
+      <tr>
+        <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+      </tr>
+    `;
+    return;
+  }
+
+  sellSheetData.forEach(function(item){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${item.invNo || "-"}</td>
+      <td>${item.date || "-"}</td>
+      <td>${item.product || "-"}</td>
+      <td>${item.unit || 0}</td>
+      <td>${Number(item.rate || 0).toFixed(2)}৳</td>
+      <td>${Number(item.total || 0).toFixed(2)}৳</td>
+      <td>${item.remarks || "-"}</td>
+      <td class="actionCell">
+        <button type="button" class="rowBtn editRowBtn" onclick="editSellRow('${String(item.invNo || "").replace(/'/g,"\\'")}')">Edit</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderStockTable(){
+  const tbody = document.getElementById("stockTableBody");
+  const stockEntries = getLocalArray("stockEntries");
+  tbody.innerHTML = "";
+
+  if(!stockEntries.length){
+    tbody.innerHTML = `
+      <tr>
+        <td>-</td><td>0</td><td>0</td><td>0</td><td>0.00৳</td><td>0.00৳</td>
+      </tr>
+    `;
+    return;
+  }
+
+  stockEntries.forEach(function(item){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${item.product || "-"}</td>
+      <td>${item.purchase || 0}</td>
+      <td>${item.sell || 0}</td>
+      <td>${item.stock || 0}</td>
+      <td>${Number(item.rate || 0).toFixed(2)}৳</td>
+      <td>${Number(item.value || 0).toFixed(2)}৳</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function populateProductDropdowns(){
+  const products = getAllProducts();
+  const ids = ["stockProductSelect", "sellProductSelect"];
+
+  ids.forEach(function(id){
+    const select = document.getElementById(id);
+    if(!select) return;
+
+    const currentValue = select.value;
+    select.innerHTML = '<option value="">Product নির্বাচন করুন</option>';
+
+    products.forEach(function(product){
+      const option = document.createElement("option");
+      option.value = product;
+      option.textContent = product;
+      select.appendChild(option);
+    });
+
+    if(currentValue && products.includes(currentValue)){
+      select.value = currentValue;
+    }
+  });
+}
+
+function populatePurchaseProductDropdown(){
+  const select = document.getElementById("purchaseProductSelect");
+  const currentValue = select.value;
+
+  select.innerHTML = `
+    <option value="">Product নির্বাচন করুন</option>
+    <option value="__new__">+ নতুন Product যোগ করুন</option>
+  `;
+
+  purchaseProductList.forEach(function(product){
+    const option = document.createElement("option");
+    option.value = product;
+    option.textContent = product;
+    select.appendChild(option);
+  });
+
+  if(currentValue && purchaseProductList.includes(currentValue)){
+    select.value = currentValue;
+  }
+}
+
+function populatePurchaseInvoiceDropdownFromSheet(){
+  const select = document.getElementById("purchaseLastInvoice");
+  const currentValue = select.value;
+  select.innerHTML = '<option value="">Select</option>';
+
+  const list = purchaseSheetData.slice().sort(function(a,b){
+    return Number(b.invNo || 0) - Number(a.invNo || 0);
+  });
+
+  list.forEach(function(item){
+    const option = document.createElement("option");
+    option.value = item.invNo;
+    option.textContent = item.invNo;
+    select.appendChild(option);
+  });
+
+  if(currentValue){
+    select.value = currentValue;
+  }else if(list.length){
+    select.value = list[0].invNo;
+    fillPurchasePanel(list[0]);
+  }
+}
+
+function populateSellInvoiceSelectors(){
+  const sellSelect = document.getElementById("sellLastInvoice");
+  const list = sellSheetData.slice().sort(function(a,b){
+    return Number(b.invNo || 0) - Number(a.invNo || 0);
+  });
+
+  sellSelect.innerHTML = '<option value="">Select</option>';
+
+  list.forEach(function(item){
+    const option = document.createElement("option");
+    option.value = item.invNo;
+    option.textContent = item.invNo;
+    sellSelect.appendChild(option);
+  });
+
+  if(list.length){
+    sellSelect.value = list[0].invNo;
+    fillSellPanel(list[0]);
+  }else if(serverSummaryData.sellLatest){
+    fillSellPanel(serverSummaryData.sellLatest);
+  }
+}
+
+function onPurchaseInvoiceChange(){
+  const invoiceNo = document.getElementById("purchaseLastInvoice").value;
+  const found = purchaseSheetData.find(item => String(item.invNo) === String(invoiceNo));
+  if(found){
+    fillPurchasePanel(found);
+  }
+}
+
+function onSellInvoiceChange(){
+  const invoiceNo = document.getElementById("sellLastInvoice").value;
+  const found = sellSheetData.find(item => String(item.invNo) === String(invoiceNo));
+  if(found){
+    fillSellPanel(found);
+  }
+}
+
+function getProductStockInfo(productName){
+  const stockMap = buildStockMap();
+  if(stockMap[productName]){
+    return stockMap[productName];
+  }
+  return {
+    product: productName || "",
+    purchase: 0,
+    sell: 0,
+    stock: 0,
+    rate: 0,
+    value: 0
+  };
+}
+
+function updateStockFieldsFromProduct(productName){
+  const info = getProductStockInfo(productName);
+  document.getElementById("stockUnitsInput").value = info.stock || 0;
+  document.getElementById("stockPriceInput").value = info.rate || 0;
+  document.getElementById("stockValueInput").value = Number(info.stock || 0) * Number(info.rate || 0);
+}
+
+function updateSellProductInfo(){
+  const product = document.getElementById("sellProductSelect").value;
+  const info = getProductStockInfo(product);
+  document.getElementById("sellAvailableStock").value = info.stock || 0;
+
+  const rateInput = document.querySelector('#sellForm input[name="rate"]');
+  if(product && (!rateInput.value || Number(rateInput.value) === 0) && Number(info.rate || 0) > 0){
+    rateInput.value = info.rate;
+  }
+
+  calculateSellTotal();
+}
+
+function calculateSellTotal(){
+  const sellForm = document.getElementById("sellForm");
+  const qty = sellForm.querySelector('input[name="qty"]');
+  const rate = sellForm.querySelector('input[name="rate"]');
+  const total = sellForm.querySelector('input[name="total"]');
+  const taka = sellForm.querySelector('input[name="taka"]');
+
+  let q = Number(qty ? qty.value : 0) || 0;
+  let r = Number(rate ? rate.value : 0) || 0;
+  let t = q * r;
+
+  if(total) total.value = t;
+  if(taka) taka.value = t;
+}
+
+function calculatePurchaseTotal(){
+  const purchaseForm = document.getElementById("purchaseForm");
+  const unit = purchaseForm.querySelector('input[name="unit"]');
+  const rate = purchaseForm.querySelector('input[name="rate"]');
+  const total = purchaseForm.querySelector('input[name="total"]');
+
+  let u = Number(unit ? unit.value : 0) || 0;
+  let r = Number(rate ? rate.value : 0) || 0;
+  let t = u * r;
+  if(total) total.value = t;
+}
+
+function updateSummaryFromAllSources(){
+  const stockEntries = getLocalArray("stockEntries");
+
+  let totalPurchaseAmount = 0;
+  let totalSellAmount = 0;
+  let stockUnits = 0;
+  let stockProductValue = 0;
+
+  purchaseSheetData.forEach(function(item){
+    totalPurchaseAmount += Number(item.total || 0);
+  });
+
+  sellSheetData.forEach(function(item){
+    totalSellAmount += Number(item.total || 0);
+  });
+
+  stockEntries.forEach(function(item){
+    stockUnits += Number(item.stock || 0);
+    stockProductValue += Number(item.value || 0);
+  });
+
+  if(purchaseSheetData.length === 0){
+    totalPurchaseAmount = Number(serverSummaryData.purchase || 0);
+  }
+
+  if(sellSheetData.length === 0){
+    totalSellAmount = Number(serverSummaryData.sale || 0);
+  }
+
+  if(stockEntries.length === 0){
+    stockUnits = Number(serverSummaryData.stockUnits || 0);
+    stockProductValue = Number(serverSummaryData.purchase || 0) - Number(serverSummaryData.sale || 0);
+  }
+
+  document.getElementById("totalPurchaseAmount").innerText = formatMoney(totalPurchaseAmount);
+  document.getElementById("totalSellAmount").innerText = formatMoney(totalSellAmount);
+  document.getElementById("stockProductValue").innerText = formatMoney(stockProductValue);
+  document.getElementById("stockUnitsTitle").innerText = stockUnits + "-Units In Stock";
+}
+
+function fillPurchasePanel(entry){
+  document.getElementById("purchaseInvoiceNo").innerText = entry.invNo || "";
+  document.getElementById("purchaseDate").innerText = entry.date || "";
+  document.getElementById("purchaseProductName").innerText = entry.product || "";
+  document.getElementById("purchaseUnits").innerText = entry.unit || "";
+  document.getElementById("purchasePrice").innerText = entry.rate || "";
+  document.getElementById("purchaseTotal").innerText = Number(entry.total || 0).toFixed(2) + " ৳";
+  document.getElementById("purchaseRemarks").innerText = entry.remarks || "-";
+}
+
+function fillSellPanel(entry){
+  document.getElementById("sellInvoiceNo").innerText = entry.invNo || "";
+  document.getElementById("sellDate").innerText = entry.date || "";
+  document.getElementById("sellProductName").innerText = entry.product || "";
+  document.getElementById("sellUnits").innerText = entry.unit || "";
+  document.getElementById("sellingPrice").innerText = entry.rate || "";
+  document.getElementById("sellTotal").innerText = Number(entry.total || 0).toFixed(2) + " ৳";
+  document.getElementById("sellRemarks").innerText = entry.remarks || "-";
+  document.getElementById("sellItemTitle").innerText = entry.product || "Item";
+}
+
+function refreshAllUI(){
+  updateStockFromAllSources();
+  renderPurchaseTableFromSheet();
+  renderSellTable();
+  renderStockTable();
+  populateProductDropdowns();
+  populatePurchaseProductDropdown();
+  populatePurchaseInvoiceDropdownFromSheet();
+  populateSellInvoiceSelectors();
+  updateSummaryFromAllSources();
+  updateSellProductInfo();
+
+  const selectedStockProduct = document.getElementById("stockProductSelect").value;
+  if(selectedStockProduct){
+    updateStockFieldsFromProduct(selectedStockProduct);
+  }
+}
+
+function loadPurchaseFromSheet(){
+  fetch(purchaseURL + "?action=purchaseList&t=" + new Date().getTime())
+    .then(res => res.json())
+    .then(data => {
+      if(data.status === "success" && Array.isArray(data.purchases)){
+        purchaseSheetData = data.purchases;
+        refreshAllUI();
+
+        if(purchaseSheetData.length > 0){
+          const sorted = purchaseSheetData.slice().sort(function(a,b){
+            return Number(b.invNo || 0) - Number(a.invNo || 0);
+          });
+          fillPurchasePanel(sorted[0]);
+        }
+      }
+    })
+    .catch(err => {
+      console.log("Purchase load error:", err);
+      refreshAllUI();
+    });
+}
+
+function loadSellFromSheet(){
+  fetch(saleURL + "?action=sellList&t=" + new Date().getTime())
+    .then(res => res.json())
+    .then(data => {
+      if(data.status === "success" && Array.isArray(data.sells)){
+        sellSheetData = data.sells;
+        refreshAllUI();
+
+        if(sellSheetData.length > 0){
+          const sorted = sellSheetData.slice().sort(function(a,b){
+            return Number(b.invNo || 0) - Number(a.invNo || 0);
+          });
+          fillSellPanel(sorted[0]);
+        }
+      }
+    })
+    .catch(err => {
+      console.log("Sell load error:", err);
+      refreshAllUI();
+    });
+}
+
+function loadPurchaseProducts(){
+  fetch(purchaseURL + "?action=productList&t=" + new Date().getTime())
+    .then(res => res.json())
+    .then(data => {
+      if(data.status === "success" && Array.isArray(data.products)){
+        purchaseProductList = data.products;
+        populatePurchaseProductDropdown();
+        refreshAllUI();
+      }
+    })
+    .catch(err => {
+      console.log("Product list load error:", err);
+    });
+}
+
+function addNewProduct(){
+  const productName = document.getElementById("newProductInput").value.trim();
+
+  if(!productName){
+    alert("নতুন Product নাম লিখুন ❌");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("action", "addProduct");
+  formData.append("productName", productName);
+
+  fetch(purchaseURL, {
+    method: "POST",
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.status === "success"){
+      purchaseProductList = data.products || [];
+      populatePurchaseProductDropdown();
+      document.getElementById("purchaseProductSelect").value = productName;
+      document.getElementById("newProductInput").value = "";
+      document.getElementById("newProductBox").style.display = "none";
+      refreshAllUI();
+      alert("নতুন Product যোগ হয়েছে ✅");
+    }else{
+      alert(data.message || "Product যোগ হয়নি ❌");
+    }
+  })
+  .catch(err => {
+    console.log(err);
+    alert("Product যোগ হয়নি ❌");
+  });
+}
+
+function showDashboard(userName){
+  document.getElementById("loginSection").classList.add("hidden");
+  document.getElementById("registerSection").classList.add("hidden");
+  document.getElementById("mainSection").classList.remove("hidden");
+
+  if(userName){
+    document.getElementById("displayUserName").innerText = "ব্যবহারকারী: " + userName;
+  }
+
+  document.body.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
+}
+
+function showLoginOnly(){
+  document.getElementById("loginSection").classList.remove("hidden");
+  document.getElementById("registerSection").classList.add("hidden");
+  document.getElementById("mainSection").classList.add("hidden");
+}
+
+function showRegisterOnly(){
+  document.getElementById("loginSection").classList.add("hidden");
+  document.getElementById("registerSection").classList.remove("hidden");
+  document.getElementById("mainSection").classList.add("hidden");
+}
+
+function login(){
+  let mobile = document.getElementById("username").value;
+  mobile = normalizeMobile(mobile);
+
+  let pass = document.getElementById("password").value;
+  pass = normalizePassword(pass);
+
+  const formData = new FormData();
+  formData.append("action","login");
+  formData.append("mobile",mobile);
+  formData.append("password",pass);
+
+  fetch(loginRegisterURL,{method:"POST",body:formData})
+  .then(res=>res.json())
+  .then(data=>{
+    if(data.status==="success"){
+      localStorage.setItem("login","yes");
+      localStorage.setItem("userName",data.name || "");
+
+      showDashboard(data.name || "");
+      alert("লগিন সফল ✅");
+
+      loadSummary();
+      loadAttendanceNames();
+      loadPurchaseProducts();
+      loadPurchaseFromSheet();
+      loadSellFromSheet();
+    }else{
+      alert("মোবাইল বা পাসওয়ার্ড ভুল ❌");
+    }
+  })
+  .catch(error=>{
+    alert("লগিন করতে সমস্যা হয়েছে ❌");
+    console.log(error);
+  });
+}
+
+function logout(){
+  localStorage.removeItem("login");
+  localStorage.removeItem("userName");
+
+  cancelSellEdit();
+  cancelPurchaseEdit();
+
+  document.getElementById("username").value="";
+  document.getElementById("password").value="";
+  document.getElementById("attendanceForm").reset();
+  document.getElementById("sellForm").reset();
+  document.getElementById("purchaseForm").reset();
+  document.getElementById("stockForm").reset();
+  document.getElementById("newNameBox").style.display="none";
+  document.getElementById("attendanceMoneyBox").style.display="none";
+  document.getElementById("newProductBox").style.display="none";
+  document.getElementById("newProductInput").value = "";
+
+  closeSection("attendanceSectionWrap","attendanceArrow");
+  closeSection("categorySectionWrap","categoryArrow");
+  showLoginOnly();
+}
+
+function register(){
+  const name=document.getElementById("regName").value.trim();
+  let mobile=document.getElementById("regMobile").value.trim();
+  mobile=normalizeMobile(mobile);
+
+  let pass=document.getElementById("regPassword").value;
+  pass=normalizePassword(pass);
+
+  if(!name || !mobile || !pass){
+    alert("সব তথ্য পূরণ করুন ❌");
+    return;
+  }
+
+  const formData=new FormData();
+  formData.append("action","register");
+  formData.append("name",name);
+  formData.append("mobile",mobile);
+  formData.append("password",pass);
+
+  fetch(loginRegisterURL,{method:"POST",body:formData})
+  .then(res=>res.text())
+  .then(data=>{
+    alert("রেজিস্ট্রেশন সফল");
+    showLogin();
+    document.getElementById("regName").value="";
+    document.getElementById("regMobile").value="";
+    document.getElementById("regPassword").value="";
+  })
+  .catch(error=>{
+    alert("রেজিস্ট্রেশন হয়নি ❌");
+    console.log(error);
+  });
+}
+
+function showRegister(){
+  showRegisterOnly();
+}
+
+function showLogin(){
+  showLoginOnly();
+}
+
+function loadSummary(){
+  fetch(mainDataURL)
+  .then(res=>res.json())
+  .then(data=>{
+    serverSummaryData = {
+      purchase: Number(data.purchase || 0),
+      sale: Number(data.sale || 0),
+      purchaseUnits: Number(data.purchaseUnits || 0),
+      sellUnits: Number(data.sellUnits || 0),
+      stockUnits: Number(data.stockUnits || 0),
+      purchaseLastInvoice: Number(data.purchaseLastInvoice || 0),
+      sellLastInvoice: Number(data.sellLastInvoice || 0),
+      productName: data.productName || data.sellProductName || data.purchaseProductName || "",
+      purchasePrice: Number(data.purchasePrice || 0),
+      purchaseLatest: {
+        invNo: data.purchaseInvoiceNo || data.purchaseInvNo || data.purchaseLastInvoice || "",
+        date: data.purchaseDate || "",
+        product: data.purchaseProductName || "",
+        unit: Number(data.purchaseUnits || 0),
+        rate: Number(data.purchasePrice || 0),
+        total: Number(data.purchaseTotal || 0),
+        remarks: data.purchaseRemarks || "-"
+      },
+      sellLatest: {
+        invNo: data.sellInvoiceNo || data.sellLastInvoice || "",
+        date: data.sellDate || "",
+        product: data.sellProductName || "",
+        unit: Number(data.sellUnits || 0),
+        rate: Number(data.sellingPrice || 0),
+        total: Number(data.sellTotal || 0),
+        remarks: data.sellRemarks || "-"
+      }
+    };
+
+    if(getLocalArray("manualStockEntries").length === 0 && (data.sellProductName || data.purchaseProductName)){
+      setLocalArray("manualStockEntries", [{
+        product: data.sellProductName || data.purchaseProductName || "-",
+        units: Number(data.stockUnits || 0),
+        rate: Number(data.purchasePrice || 0),
+        total: (Number(data.stockUnits || 0) * Number(data.purchasePrice || 0))
+      }]);
+    }
+
+    refreshAllUI();
+
+    if(!editState.sellEditing){
+      const sellNoField = document.querySelector('#sellForm input[name="no"]');
+      if(sellNoField){
+        sellNoField.value = getNextInvoiceNumberFromList(sellSheetData, data.sellLastInvoice || 0);
+      }
+    }
+
+    if(!editState.purchaseEditing){
+      const purchaseNoField = document.querySelector('#purchaseForm input[name="invNo"]');
+      if(purchaseNoField){
+        purchaseNoField.value = getNextInvoiceNumberFromList(purchaseSheetData, data.purchaseLastInvoice || 0);
+      }
+    }
+  })
+  .catch(error=>{
+    console.log("Summary load error:", error);
+    refreshAllUI();
+  });
+}
+
+function loadAttendanceNames() {
+  fetch(attendanceURL + "?action=getNames&t=" + new Date().getTime())
+  .then(res => res.json())
+  .then(data => {
+    const select = document.getElementById("attendanceNameSelect");
+    select.innerHTML = '<option value="">নাম নির্বাচন করুন</option>';
+
+    if (data.status === "success" && Array.isArray(data.names)) {
+      data.names.forEach(name => {
+        const option = document.createElement("option");
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+      });
+    }
+  })
+  .catch(error => {
+    console.log("নাম লোড হয়নি:", error);
+  });
+}
+
+document.getElementById("showNewNameBtn").addEventListener("click", function(){
+  const box = document.getElementById("newNameBox");
+  if (box.style.display === "none" || box.style.display === "") {
+    box.style.display = "block";
+  } else {
+    box.style.display = "none";
+    document.getElementById("newNameInput").value = "";
+  }
+});
+
+document.getElementById("purchaseProductSelect").addEventListener("change", function(){
+  const newProductBox = document.getElementById("newProductBox");
+  if(this.value === "__new__"){
+    newProductBox.style.display = "block";
+  }else{
+    newProductBox.style.display = "none";
+    document.getElementById("newProductInput").value = "";
+  }
+});
+
+document.getElementById("saveNewProductBtn").addEventListener("click", function(){
+  addNewProduct();
+});
+
+function showTab(tabId, btn=null){
+  document.querySelectorAll(".tabContent").forEach(function(tab){
+    tab.classList.remove("active");
+  });
+
+  document.querySelectorAll(".tabBtn").forEach(function(button){
+    button.classList.remove("active");
+  });
+
+  document.getElementById(tabId).classList.add("active");
+
+  if(btn){
+    btn.classList.add("active");
+  }else{
+    document.querySelectorAll(".tabBtn").forEach(function(button){
+      if(button.getAttribute("onclick") && button.getAttribute("onclick").indexOf(tabId) !== -1){
+        button.classList.add("active");
+      }
+    });
+  }
+}
+
+function setupSellCalculation(){
+  const sellForm = document.getElementById("sellForm");
+  if(!sellForm) return;
+
+  const qty = sellForm.querySelector('input[name="qty"]');
+  const rate = sellForm.querySelector('input[name="rate"]');
+
+  if(qty) qty.addEventListener("input", calculateSellTotal);
+  if(rate) rate.addEventListener("input", calculateSellTotal);
+
+  document.getElementById("sellProductSelect").addEventListener("change", updateSellProductInfo);
+}
+
+function setupPurchaseCalculation(){
+  const purchaseForm = document.getElementById("purchaseForm");
+  if(!purchaseForm) return;
+
+  const unit = purchaseForm.querySelector('input[name="unit"]');
+  const rate = purchaseForm.querySelector('input[name="rate"]');
+
+  if(unit) unit.addEventListener("input", calculatePurchaseTotal);
+  if(rate) rate.addEventListener("input", calculatePurchaseTotal);
+}
+
+function setupStockEvents(){
+  const stockProductSelect = document.getElementById("stockProductSelect");
+  const stockPriceInput = document.getElementById("stockPriceInput");
+  const stockUnitsInput = document.getElementById("stockUnitsInput");
+
+  stockProductSelect.addEventListener("change", function(){
+    updateStockFieldsFromProduct(this.value);
+  });
+
+  stockPriceInput.addEventListener("input", function(){
+    const units = Number(stockUnitsInput.value || 0);
+    const rate = Number(stockPriceInput.value || 0);
+    document.getElementById("stockValueInput").value = units * rate;
+  });
+}
+
+function openSellEditMode(item){
+  editState.sellEditing = true;
+  editState.sellOriginalInvNo = String(item.invNo || "");
+
+  showTab('sellTab');
+  document.getElementById("categorySectionWrap").classList.add("open");
+  document.getElementById("categoryArrow").innerText = "−";
+
+  const form = document.getElementById("sellForm");
+  form.querySelector('input[name="no"]').value = item.invNo || "";
+  form.querySelector('input[name="date"]').value = item.date || "";
+  document.getElementById("sellProductSelect").value = item.product || "";
+  updateSellProductInfo();
+  form.querySelector('input[name="qty"]').value = item.unit || 0;
+  form.querySelector('input[name="rate"]').value = item.rate || 0;
+  calculateSellTotal();
+  form.querySelector('input[name="remarks"]').value = item.remarks || "";
+
+  document.getElementById("sellSubmitBtn").innerText = "Sell Update";
+  document.getElementById("cancelSellEditBtn").classList.remove("hidden");
+  const banner = document.getElementById("sellEditBanner");
+  banner.classList.add("show");
+  banner.innerText = "আপনি এখন Sell Edit Mode-এ আছেন। ঠিক করে Update দিন।";
+}
+
+function cancelSellEdit(){
+  editState.sellEditing = false;
+  editState.sellOriginalInvNo = "";
+
+  const form = document.getElementById("sellForm");
+  form.reset();
+  form.querySelector('input[name="date"]').value = getToday();
+  document.getElementById("sellAvailableStock").value = "";
+  document.getElementById("sellSubmitBtn").innerText = "Sell Save";
+  document.getElementById("cancelSellEditBtn").classList.add("hidden");
+  document.getElementById("sellEditBanner").classList.remove("show");
+  document.getElementById("sellEditBanner").innerText = "";
+
+  setTimeout(function(){
+    form.querySelector('input[name="no"]').value =
+      getNextInvoiceNumberFromList(sellSheetData, serverSummaryData.sellLastInvoice || 0);
+  }, 10);
+}
+
+function editSellRow(invNo){
+  const item = sellSheetData.find(row => String(row.invNo) === String(invNo));
+  if(!item){
+    alert("Sell data পাওয়া যায়নি ❌");
+    return;
+  }
+  openSellEditMode(item);
+}
+
+function openPurchaseEditMode(item){
+  editState.purchaseEditing = true;
+  editState.purchaseOriginalInvNo = String(item.invNo || "");
+
+  showTab('purchaseTab');
+  document.getElementById("categorySectionWrap").classList.add("open");
+  document.getElementById("categoryArrow").innerText = "−";
+
+  const form = document.getElementById("purchaseForm");
+  form.querySelector('input[name="invNo"]').value = item.invNo || "";
+  form.querySelector('input[name="date"]').value = item.date || "";
+  document.getElementById("purchaseProductSelect").value = item.product || "";
+  form.querySelector('input[name="unit"]').value = item.unit || 0;
+  form.querySelector('input[name="rate"]').value = item.rate || 0;
+  calculatePurchaseTotal();
+  form.querySelector('input[name="remarks"]').value = item.remarks || "";
+
+  document.getElementById("purchaseSubmitBtn").innerText = "Purchase Update";
+  document.getElementById("cancelPurchaseEditBtn").classList.remove("hidden");
+  const banner = document.getElementById("purchaseEditBanner");
+  banner.classList.add("show");
+  banner.innerText = "আপনি এখন Purchase Edit Mode-এ আছেন। ঠিক করে Update দিন।";
+}
+
+function cancelPurchaseEdit(){
+  editState.purchaseEditing = false;
+  editState.purchaseOriginalInvNo = "";
+
+  const form = document.getElementById("purchaseForm");
+  form.reset();
+  form.querySelector('input[name="date"]').value = getToday();
+  document.getElementById("purchaseSubmitBtn").innerText = "Purchase Save";
+  document.getElementById("cancelPurchaseEditBtn").classList.add("hidden");
+  document.getElementById("purchaseEditBanner").classList.remove("show");
+  document.getElementById("purchaseEditBanner").innerText = "";
+  document.getElementById("newProductBox").style.display = "none";
+  document.getElementById("newProductInput").value = "";
+
+  setTimeout(function(){
+    form.querySelector('input[name="invNo"]').value =
+      getNextInvoiceNumberFromList(purchaseSheetData, serverSummaryData.purchaseLastInvoice || 0);
+  }, 10);
+}
+
+function editPurchaseRow(invNo){
+  const item = purchaseSheetData.find(row => String(row.invNo) === String(invNo));
+  if(!item){
+    alert("Purchase data পাওয়া যায়নি ❌");
+    return;
+  }
+  openPurchaseEditMode(item);
+}
+
+document.getElementById("stockForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const product = document.getElementById("stockProductSelect").value;
+  const units = Number(document.getElementById("stockUnitsInput").value || 0);
+  const rate = Number(document.getElementById("stockPriceInput").value || 0);
+  const total = units * rate;
+
+  if(!product){
+    alert("Product নির্বাচন করুন ❌");
+    return;
+  }
+
+  const entry = {
+    product: product,
+    units: units,
+    rate: rate,
+    total: total
+  };
+
+  addOrUpdateManualStock(entry);
+
+  document.getElementById("stockValueInput").value = total;
+  document.getElementById("stockSuccessMsg").style.display = "block";
+
+  setTimeout(()=>{
+    document.getElementById("stockSuccessMsg").style.display = "none";
+  },2000);
+});
+
+document.getElementById("sellForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const form = this;
+  const product = form.querySelector('select[name="biboron"]').value || "-";
+  const qty = Number(form.querySelector('input[name="qty"]').value || 0);
+  const available = Number(document.getElementById("sellAvailableStock").value || 0);
+
+  if(qty > available && !editState.sellEditing){
+    document.getElementById("sellWarningMsg").style.display = "block";
+    setTimeout(()=>{
+      document.getElementById("sellWarningMsg").style.display = "none";
+    },2500);
+    return;
+  }
+
+  const entry = {
+    invNo: form.querySelector('input[name="no"]').value || "-",
+    date: form.querySelector('input[name="date"]').value || getToday(),
+    product: product,
+    unit: qty,
+    rate: Number(form.querySelector('input[name="rate"]').value || 0),
+    total: Number(form.querySelector('input[name="total"]').value || 0),
+    remarks: form.querySelector('input[name="remarks"]').value || "-"
+  };
+
+  const formData = new FormData();
+  formData.append("action", "saveSell");
+  formData.append("no", entry.invNo);
+  formData.append("date", entry.date);
+  formData.append("biboron", entry.product);
+  formData.append("qty", entry.unit);
+  formData.append("rate", entry.rate);
+  formData.append("total", entry.total);
+  formData.append("taka", entry.total);
+  formData.append("remarks", entry.remarks);
+
+  fetch(saleURL,{
+    method:"POST",
+    body:formData
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    if(data.status === "success"){
+      document.getElementById("sellSuccessMsg").style.display="block";
+
+      setTimeout(()=>{
+        document.getElementById("sellSuccessMsg").style.display="none";
+      },2000);
+
+      if(editState.sellEditing){
+        alert("Sell data update হয়েছে ✅");
+        cancelSellEdit();
+      }else{
+        form.reset();
+        document.querySelector('#sellForm input[name="date"]').value = getToday();
+        document.getElementById("sellAvailableStock").value = "";
+      }
+
+      loadSellFromSheet();
+      loadSummary();
+      loadPurchaseProducts();
+      loadPurchaseFromSheet();
+
+      setTimeout(function(){
+        if(!editState.sellEditing){
+          document.querySelector('#sellForm input[name="no"]').value =
+            getNextInvoiceNumberFromList(sellSheetData, serverSummaryData.sellLastInvoice || 0);
+        }
+      }, 800);
+    }else{
+      alert(data.message || "Sell data জমা হয়নি ❌");
+    }
+  })
+  .catch(error=>{
+    alert("Sell data জমা হয়নি ❌");
+    console.log(error);
+  });
+});
+
+document.getElementById("purchaseForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const form = this;
+  const productSelect = document.getElementById("purchaseProductSelect");
+
+  if(!productSelect.value){
+    alert("Product নির্বাচন করুন ❌");
+    return;
+  }
+
+  if(productSelect.value === "__new__"){
+    alert("আগে নতুন Product save করুন ❌");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("action", "savePurchase");
+  formData.append("invNo", form.querySelector('input[name="invNo"]').value);
+  formData.append("product", productSelect.value);
+  formData.append("unit", form.querySelector('input[name="unit"]').value);
+  formData.append("rate", form.querySelector('input[name="rate"]').value);
+  formData.append("total", form.querySelector('input[name="total"]').value);
+  formData.append("remarks", form.querySelector('input[name="remarks"]').value);
+  formData.append("date", form.querySelector('input[name="date"]').value);
+
+  fetch(purchaseURL,{
+    method:"POST",
+    body:formData
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    if(data.status === "success"){
+      document.getElementById("purchaseSuccessMsg").style.display="block";
+
+      setTimeout(()=>{
+        document.getElementById("purchaseSuccessMsg").style.display="none";
+      },2000);
+
+      if(editState.purchaseEditing){
+        alert("Purchase data update হয়েছে ✅");
+        cancelPurchaseEdit();
+      }else{
+        const lastInv = Number(form.querySelector('input[name="invNo"]').value || 0);
+        form.reset();
+        document.querySelector('#purchaseForm input[name="date"]').value = getToday();
+        document.querySelector('#purchaseForm input[name="invNo"]').value = lastInv + 1;
+        document.getElementById("newProductBox").style.display = "none";
+        document.getElementById("newProductInput").value = "";
+      }
+
+      loadPurchaseProducts();
+      loadPurchaseFromSheet();
+      loadSummary();
+      loadSellFromSheet();
+    }else{
+      alert(data.message || "Purchase data জমা হয়নি ❌");
+    }
+  })
+  .catch(error=>{
+    alert("Purchase data জমা হয়নি ❌");
+    console.log(error);
+  });
+});
+
+document.getElementById("attendanceForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const selectedName = document.getElementById("attendanceNameSelect").value.trim();
+  const newName = document.getElementById("newNameInput").value.trim();
+  const attendanceDay = document.getElementById("attendanceDay").value;
+  const attendance = document.getElementById("attendance").value;
+  const moneyInput = document.querySelector('#attendanceForm input[name="attendanceMoney"]');
+  const attendanceMoney = moneyInput ? moneyInput.value.trim() : "";
+
+  if (!selectedName && !newName) {
+    alert("নাম নির্বাচন করুন অথবা নতুন নাম লিখুন ❌");
+    return;
+  }
+
+  if (!attendanceDay) {
+    alert("দিন নির্বাচন করুন ❌");
+    return;
+  }
+
+  if (!attendance) {
+    alert("হাজিরা নির্বাচন করুন ❌");
+    return;
+  }
+
+  if ((attendance === "present" || attendance === "ot") && !attendanceMoney) {
+    alert("টাকার পরিমাণ দিন ❌");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("selectedName", selectedName);
+  formData.append("newName", newName);
+  formData.append("attendanceDay", attendanceDay);
+  formData.append("attendance", attendance);
+  formData.append("attendanceMoney", attendanceMoney || 0);
+
+  fetch(attendanceURL,{
+    method:"POST",
+    body:formData
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    if(data.status==="success"){
+      document.getElementById("attendanceSuccessMsg").innerText="হাজিরা সফলভাবে জমা হয়েছে ✅";
+      document.getElementById("attendanceSuccessMsg").style.display="block";
+
+      setTimeout(()=>{
+        document.getElementById("attendanceSuccessMsg").style.display="none";
+      },2000);
+
+      document.getElementById("attendanceForm").reset();
+      document.getElementById("attendanceMoneyBox").style.display="none";
+      document.getElementById("newNameBox").style.display="none";
+      document.getElementById("newNameInput").value="";
+
+      loadAttendanceNames();
+    }else{
+      alert(data.message || "হাজিরা জমা হয়নি ❌");
+    }
+  })
+  .catch(error=>{
+    alert("হাজিরা জমা হয়নি ❌");
+    console.log(error);
+  });
+});
+
+function attendanceChange() {
+  var select = document.getElementById("attendance");
+  var moneyBox = document.getElementById("attendanceMoneyBox");
+  var moneyInput = moneyBox.querySelector('input');
+
+  if (select.value === "present" || select.value === "ot") {
+    moneyBox.style.display = "block";
+    moneyInput.required = true;
+  } else {
+    moneyBox.style.display = "none";
+    moneyInput.required = false;
+    moneyInput.value = "";
+  }
+}
+
+function toggleSection(sectionId, arrowId){
+  const section = document.getElementById(sectionId);
+  const arrow = document.getElementById(arrowId);
+
+  if(section.classList.contains("open")){
+    section.classList.remove("open");
+    arrow.innerText = "+";
+  }else{
+    section.classList.add("open");
+    arrow.innerText = "−";
+  }
+}
+
+function closeSection(sectionId, arrowId){
+  const section = document.getElementById(sectionId);
+  const arrow = document.getElementById(arrowId);
+  if(section){
+    section.classList.remove("open");
+  }
+  if(arrow){
+    arrow.innerText = "+";
+  }
+}
+
+window.onload = function(){
+  setupSellCalculation();
+  setupPurchaseCalculation();
+  setupStockEvents();
+
+  document.querySelector('#sellForm input[name="date"]').value = getToday();
+  document.querySelector('#purchaseForm input[name="date"]').value = getToday();
+
+  closeSection("attendanceSectionWrap","attendanceArrow");
+  closeSection("categorySectionWrap","categoryArrow");
+
+  if(localStorage.getItem("login")==="yes"){
+    const name = localStorage.getItem("userName") || "";
+    showDashboard(name);
+
+    loadSummary();
+    loadAttendanceNames();
+    loadPurchaseProducts();
+    loadPurchaseFromSheet();
+    loadSellFromSheet();
+  }else{
+    showLoginOnly();
+  }
+};
+</script>
+
+</body>
+</html>
